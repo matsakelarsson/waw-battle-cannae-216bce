@@ -1,177 +1,71 @@
-# World at War: battle template
+# The Battle of Cannae, 216 BCE
 
-A template for telling one battle minute by minute, as a part of
-[World at War](https://matsakelarsson.github.io/world-at-war/). Each battle
-lives in a repository of its own, `waw-battle-<id>`, made from this one with
-GitHub's **Use this template**; World at War opens it from the war's step in a
-full-screen overlay. How to make one, and why it is built this way:
-[BATTLES.md](BATTLES.md).
+The battle hour by hour, from the Roman camps before first light to
+Maharbal's words to Hannibal in the evening: part of
+[World at War](https://matsakelarsson.github.io/world-at-war/#/war/second-punic-war/5),
+where it opens from the Second Punic War's step "Cannae".
 
-What a battle site shows:
+**Site:** https://matsakelarsson.github.io/waw-battle-cannae-216bce/
+(`#/t/08:40/follow/paullus` follows the consul from the horse by the river
+into the centre).
 
-- **The ground as it was**: what the troops walked and rode on (ploughland,
-  stubble, meadow, gardens, wet ground…), each with its own texture and a line
-  on what it meant for horse and foot; the relief as estimated for the battle
-  (never today's ground as it is); and the features of the time: woods,
-  streams, roads and their ditches, windmills, and towns drawn block by block
-  within their walls and gates.
-- **The units**, to scale: blocks in their side's colour, frontage across and
-  depth along the way they face, with a NATO-style mark for the arm (a cross
-  for foot, a slash for horse, a dot for guns) and their size above; ships as
-  hulls, aircraft as planes. Engaged units are hatched, routed ones broken up,
-  destroyed ones left as an outline; one gone from the field (marched off,
-  or aboard ship) is no longer drawn. Where a unit went in the last half hour
-  trails behind it, with chevrons while it moves.
-- **The people**: follow anyone and the map keeps them at its centre and
-  lists what happened to them; drag the map to let go.
-- **Time without steps**: World at War's dial, turning smoothly through the
-  battle; drag it, flick it, swipe it, or play the battle.
+- 22 units: the Roman and allied horse, the legions and allied alae in
+  blocks of two or three, the light troops and the ten thousand left in the
+  larger camp; Hasdrubal's Spanish and Celtic horse, the Libyans, the Gauls
+  and Spaniards of the crescent, the Numidians, the slingers and spearmen, and
+  the guard on Hannibal's camp.
+- 10 people to follow: Hannibal, Mago, Hasdrubal, Hanno and Maharbal; Varro,
+  Paullus, Servilius, Minucius and the young Scipio.
+- 14 moments: the crossings, the two lines, the light troops, the horse by
+  the river, the crescent giving way, the Africans turning in, Hasdrubal
+  behind the line, the killing, the camps and Maharbal. Where the sources and
+  the modern reconstructions disagree (the bank, the frontage, the date and
+  the hours, the deserters and the wind) the text says so.
 
-Addresses: `#/t/11:30` opens at a time, `#/follow/<person>` follows someone,
-both together as `#/t/11:30/follow/<person>`; `?theme=light|dark`, and
-`?embed=1` (used by the overlay) hides the header and footer.
+Polybius gives the order of events and one hour, "just after sunrise"; the
+clock is a modern sketch fitted to that, to Appian's start after the second
+hour and end two hours before nightfall, and to Zonaras' noon, on the
+conventional date of 2 August 216 BCE, in local solar time. The battle is
+placed as Kromayer (1912) and Daly (2002) place it, on the right bank of the
+Aufidus east of the hill of Cannae; the other placements are in the notes in
+`battle.yaml`.
+
+## Sources
+
+- Polybius 3.106-118 (Paton's Loeb, LacusCurtius) and Livy 22.34-61
+  (Roberts, Perseus), with Appian, Plutarch, Zonaras, Frontinus and Gellius
+  for what they add
+- J. Kromayer and G. Veith, *Antike Schlachtfelder* III.1 (1912), with its
+  map of the field, fitted to today's map
+- A. Goldsworthy, *Cannae* (2001), for the frontages and numbers; Daly,
+  Connolly, Delbrück, Derow and others cited through the notes
+- English Wikipedia; Dodge, *Hannibal* (1891)
+- OpenStreetMap (the river, the coast and today's works)
+
+What each source says, step by step and marked attested or modern, is in
+`research/notes/`.
+
+## The ground
+
+The ground is the battle's, not today's. The relief is estimated: today's
+elevation (Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 and © Airbus Defence and
+Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA)
+smoothed over 150 m to its broad lie, with the quarries, embankments,
+railways, reservoirs, solar plants and other modern works left out and filled
+in from the ground round them. Contours are every 5 m.
+
+The river is drawn in today's bed, which in the stretch of the battle lies
+within about 300 m of Kromayer's course of 1912; its bed in 216 BCE is not
+known. The camps follow Kromayer's map, and nothing of them has been found.
+The coast is today's. The crops are a guess: high summer, the grain cut. How
+each outline was traced: `research/README.md`.
 
 ## Working on it
 
-```sh
-npm install
-npm test                     # unit tests, no build
-node tools/terrain.mjs       # elevation → terrain/ (once, and when the view changes)
-npm run build                # check battle.yaml and write dist/
-node tools/serve.mjs         # http://localhost:8080/
-node tools/probe.mjs --phone '#/t/10:00' shot.png   # a screenshot in a headless browser
-```
+Made from [waw-battle-template](https://github.com/matsakelarsson/waw-battle-template):
+its README tells the `battle.yaml` format and BATTLES.md how battle sites
+work. `npm install`, `npm test`, `npm run build`, `node tools/serve.mjs`.
+`battle.yaml` is made from `research/battle.in.yaml` and `research/units.mjs`
+by `node research/assemble.mjs` (research/README.md): edit those, not it.
 
-| File | What it is |
-| --- | --- |
-| `battle.yaml` | The battle: its sides, terrain, units, people, moments and sources (below) |
-| `terrain/` | The estimated relief's hillshade and contours, made by `tools/terrain.mjs`, committed |
-| `site/` | The page; it loads the dial, chevrons and colour tokens from World at War's `shared/v1/` |
-| `tools/compile.mjs` | Checks `battle.yaml` and compiles it to `dist/data/battle.json` |
-| `tools/terrain.mjs` | The estimated relief (Copernicus GLO-30, smoothed, plus landforms) → `terrain/hillshade.png` and `terrain/terrain.json` |
-| `tools/sync.mjs` | Copies the template's code into one battle repository, or `--all` of them (then tests and builds each); `--check` fails when a battle differs from the template, and `--check --staged` (what a battle commit holds) runs before every battle commit (`.githooks/pre-commit`) |
-| `tools/probe.mjs` | Drives the built site in a headless browser with real input: screenshots at deep links (`--phone`, `--dark`, `--at lon,lat,km`), or a library for scripted checks with `?debug`'s `window.battleDebug` (camera, frame times) |
-| `research/` | In a battle repository: what was measured or fetched to draw it (way IDs, the points a period map was fitted on, scripts), so a later check starts from it |
-| `.github/workflows/pages.yml` | Tests, builds and deploys to GitHub Pages on every push to `main` |
-
-## battle.yaml
-
-Words follow World at War's glossary. Times are local clock times,
-`"YYYY-MM-DDTHH:MM"`, all between `start` and `end`; places are `[lon, lat]`.
-A year before 1 has a minus sign and no year 0, as in World at War:
-`"-490-09-12T06:00"` is 12 September 490 BCE. Dates before 15 October 1582
-are Julian, as historians give them, later ones Gregorian.
-
-- `id`, `name`; `war` and `step`: the World at War war id and the step number
-  (from 1) the battle opens from; `start`, `end`.
-- `view`: `center: [lon, lat]` and `size_km: [width, height]`, the frame the
-  battle opens on and the area `tools/terrain.mjs` covers (with a margin).
-- `sides`: `id`, `name`, `ink` (one of World at War's inks: `site/lists.js`),
-  `polities` (World at War polity ids, optional).
-- `terrain`: `relief` (below, "Terrain"); `ground`: a `default` `{ kind,
-  text, source }` for most of the field and `areas` that differ, each `{ kind,
-  name, polygon, text, source, estimate, why }` (kinds: `site/lists.js`,
-  `GROUND_KINDS`; `text` says what the going was like); `features`, each with
-  `kind`, `name`, `source`, and by kind a `polygon` (or `polygons`), a `line`
-  (or `lines`, with an optional `width_m`), or a point `at` (kinds and their
-  shapes: `TERRAIN_KINDS`). A town is drawn from `block`s (one polygon per
-  block of houses, with its `settlement`), `street`s, a `square`, a `wall`
-  with `gate`s, a `moat`, and a `castle` and `church` (polygon or point).
-  `from` and `until` (times) show a feature only for part of the battle (a
-  village set on fire). Roads and tracks are shaded with the relief, and where
-  they climb 5 % or more (on the ground as estimated, from the elevation grid
-  `tools/terrain.mjs` keeps in `terrain/terrain.json`) they get chevrons
-  pointing uphill, as on road maps: one to 9 %, two to 13 %, three steeper;
-  run `tools/terrain.mjs` again for a battle made before this. Draw a road
-  with enough points to follow its bends: a few straight segments read as a
-  modern ruler line. `aliases` lists other names the moments use for a
-  feature (`["No. 4"]` for "Redoubt No. 4"; "the castle"): see `moments`;
-  `named: false` draws it without its name (tap it for the name).
-- `units`: `id`, `side`, `name`, `short` (a label for when zoomed out;
-  `named: false` for none at all, as for many marks of one fleet),
-  `type` and `echelon` (`site/lists.js`), `strength`, `commander` (a person's
-  id), and a `track` of timed points: `{ t, at, facing, frontage_m, depth_m,
-  state, strength, note }`. `facing` is degrees clockwise from north; without
-  it a unit faces the way it moves. A `state` (`formed`, `moving`, `engaged`,
-  `routed`, `destroyed`, `gone`) lasts until a later point changes it; a unit
-  is not drawn from a `gone` point on (it marched off the field or went aboard
-  ship). Between points a unit moves in a straight line at an even pace, so
-  add points where it turned or stood still.
-- `people`: `id`, `name`, `role`, `side`, and a `track` of `{ t, at }` or
-  `{ t, with: <unit id> }` (riding with a unit, wherever it goes); `events`:
-  `{ t, kind, text, at }`, kinds `wounded`, `killed`, `captured`, `command`,
-  `arrives`, `leaves`, and `action` (anything else they did); someone riding
-  with a unit that goes from the field needs a `leaves` event, or they are
-  drawn where it was. An event with `at` is marked on the map; after `leaves`
-  the person is no longer drawn (unless followed).
-- `moments`: the story, `{ t, title, body: [paragraphs], facts: [[label,
-  value]], view: { center, size_km } }`. The panel tells the latest moment at
-  or before the time on the dial; `view` frames the map when the site opens at
-  that moment. After that the map moves only when the reader moves it or
-  follows someone, or taps a place in the text. Places are found in the text
-  by the build: a feature's or ground area's name (and a settlement's, from
-  its blocks), the name without a trailing "(…)" and the capitalised name
-  inside one ("Redoubt No. 3 (Arabtabia)" is also "Redoubt No. 3" and
-  "Arabtabia"), a leading "The" also as "the", and its `aliases`; matching is
-  case-sensitive and whole words. Each place found is a link that puts it at
-  the map's centre and outlines it, and is named on the map, whatever the
-  zoom, while the moment is told. Reword a name that is not the place
-  ("Battery No. 3" would be Redoubt No. 3).
-- `utc_offset` (optional): the clock the times keep, as `"+01:00"` hours
-  ahead of Greenwich. Leave it out when they are local mean time, as for most
-  battles before railway time; the sun rises and sets by it.
-- `weather` (optional): `text` and `source` for the key; `haze: [{ t, amount
-  }]` (0 clear to 1 thick, straight between the times given; it lies in
-  uneven grey banks over the ground, under the units); `sun: [{ t, amount }]`
-  (how much of the sun got through the cloud, 0 to 1, straight between the
-  times given; without it the sky is clear); `wind: { from, kmh }` (degrees it
-  blows from; smoke and haze drift with it; leave it out if not known, and
-  smoke spreads where it rose and the haze stays still); `fires: [{ name, at, radius_m, from, until, text }]` (a glow and a
-  plume of smoke). With weather, the light follows the sun, worked out from
-  the date and the view's centre: night, twilight, a warm dawn that fades as
-  the sun climbs, full day once it stands 15° up, and back through evening and
-  dusk. Each takes as long as the sun takes to climb or sink, so it changes
-  with the place and the time of year: quickest near the equator and longer
-  the farther from it; twilight is longest around midsummer, the climb from
-  sunrise to full day longest in winter. The low sun lights the field from
-  where it stands, less through haze.
-  Gun smoke needs no data: it rises wherever a unit that fires is `engaged`,
-  in battles from 1300 on (guns came to European battle in the 14th century).
-- `notes`, `sources`: `[{ title, url }]`.
-
-`npm run build` stops on errors (a unit on an unknown side, a track out of
-time order, a time outside the battle) and warns of points far outside the
-view and features without a source.
-
-## Terrain
-
-Today's ground is never drawn as it is: it has railway embankments, spoil
-heaps, buildings and new roads in it. `tools/terrain.mjs` estimates the ground
-at the time of the battle from `terrain.relief`:
-
-```yaml
-relief:
-  base_smoothing_m: 350   # keep only the broad lie of the land from today's elevation
-  exaggeration: 4         # so that the low rises of a plain read (default 4)
-  contour_interval_m: 10  # optional; by default a round interval giving about a dozen levels
-  exclude:                # modern works, filled in from the ground round them
-    - { name: Railway embankment, polygon: [...], source: ..., why: ... }
-  landforms:              # from the sources, in metres above (or below) the smoothed base
-    - { kind: hill, name: ..., at: [lon, lat], height_m: 4, radius_m: 300, source: ... }
-    - { kind: ridge, line: [...], height_m: 2, width_m: 200, source: ... }
-    - { kind: valley, line: [...], depth_m: 1.5, width_m: 120, source: ... }
-    - { kind: bank, line: [...], height_m: 1, width_m: 15, source: ... }   # negative: a sunken road
-```
-
-The broad lie of the land changes little in centuries, so it is kept; what the
-sources tell (a windmill hill, a stream's valley, a causeway) is added; where
-they are silent, make a reasoned estimate, mark it `estimate: true` and say
-`why`. The method is shown in the site's key.
-
-Elevation: Copernicus GLO-30 digital surface model, © DLR e.V. 2010–2014 and
-© Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the
-European Union and ESA; all rights reserved.
-
-## Licence
-
-GPL-3.0 (LICENSE), as World at War, whose code the site shares.
+GPL-3.0 (LICENSE).

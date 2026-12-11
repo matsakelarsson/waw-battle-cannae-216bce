@@ -1,0 +1,12 @@
+# Wikidata items within 18 km of the hill of Cannae, with their Pleiades ids where
+# they have one.
+SELECT ?item ?itemLabel ?coord ?pleiades ?typeLabel WHERE {
+  SERVICE wikibase:around {
+    ?item wdt:P625 ?coord .
+    bd:serviceParam wikibase:center "Point(16.1325 41.3060)"^^geo:wktLiteral .
+    bd:serviceParam wikibase:radius "18" .
+  }
+  OPTIONAL { ?item wdt:P1584 ?pleiades . }
+  OPTIONAL { ?item wdt:P31 ?type . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,it". }
+}

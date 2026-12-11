@@ -1,0 +1,236 @@
+id: cannae-216bce
+name: Battle of Cannae
+war: second-punic-war
+step: 5
+start: "-216-08-02T04:15"
+end: "-216-08-02T20:00"
+view: { center: [16.178, 41.312], size_km: [11, 8.5] }
+
+sides:
+  - { id: romans, name: Roman army and its allies, ink: red, polities: [roman-empire] }
+  - { id: carthaginians, name: Hannibal's army, ink: purple, polities: [carthage, cisalpine-gauls] }
+
+terrain:
+  relief:
+    base_smoothing_m: 150     # keeps the scarp below Cannae (15-30 m over 100-200 m); drops field banks and ditches
+    exaggeration: 3           # the plain rises 0.6 %: at 3 the rise from the Roman line to the Carthaginian reads
+    contour_interval_m: 5
+    exclude:
+@@EXCLUDES@@
+    landforms: []
+  ground:
+    default: { kind: stubble, text: "'Flat and bare', Polybius calls the ground (3.110.2), and Livy the plains parched with drought (22.43.10). In high summer the grain was cut: stubble and bare earth, dry and dusty.", source: "Polybius 3.110.2; Livy 22.43.10; the crop is an estimate (topography.md 5)", estimate: true, why: "No source says what grew there" }
+    areas:
+@@AREAS@@
+  features:
+    - { kind: water, name: Adriatic Sea, aliases: [the sea], polygon: @@sea@@, source: "Today's coastline (OpenStreetMap ways 95628940, 1154011980, 1191619854-61); the coast of 216 BCE at the mouth is not known (topography.md 6)", estimate: true, why: "No study gives the shore of 216 BCE here" }
+    - { kind: river, name: Aufidus, aliases: [the river], width_m: 40, line: @@Aufidus@@, text: "The Aufidus, today the Ofanto. It is drawn in today's bed: its course has moved often, but in the stretch of the battle Kromayer's course of 1912 and today's lie within about 300 m of each other, both under the scarp below Cannae. In summer it can be forded in many places.", source: "Polybius 3.110.9; today's course (OpenStreetMap way 187900654); Kromayer 1912 (topography.md 3)", estimate: true, why: "Its bed in 216 BCE is not known; today's is drawn" }
+    - { kind: castle, name: Cannae, at: [16.1524, 41.2965], text: "The citadel of Cannae, where the Romans kept the grain brought from the country round Canusium. The town had been razed earlier; Hannibal's taking of the citadel cut the Romans off from their supplies.", source: "Polybius 3.107.2-5; Livy 22.43.10; the medieval castle on the site (OpenStreetMap node 687085432)" }
+    - { kind: hill, name: Hill of Cannae, at: [16.1470, 41.2925], source: "Today's surface (Copernicus GLO-30): 61 m at the top" }
+    - { kind: hill, name: Scarp below Cannae, line: [[16.1516, 41.2988], [16.1585, 41.3046], [16.1681, 41.3085], [16.1758, 41.3129], [16.1818, 41.3174]], text: "The bank in which the hill of Cannae runs down north-east to the river: 30-35 m high at Cannae, 15 m by the river. Kromayer put the river wing of both armies against it.", source: "Today's surface (research/dem.mjs profiles); Kromayer 1912 (topography.md 4)" }
+    - { kind: earthwork, name: Larger Roman camp, aliases: [the larger camp], line: @@large Roman camp@@, text: "The consuls' main camp, by the river, with two thirds of the army: on the left bank as Kromayer places it. Its place and size follow Kromayer's map; Polybius has it ten stades (about 1.8 km) from the smaller camp, where Kromayer draws 3 km.", source: "Polybius 3.110.8-10; Kromayer 1912, Karte 8 (research/kromayer.mjs)", estimate: true, why: "No trace of the camps has been found" }
+    - { kind: earthwork, name: Smaller Roman camp, aliases: [the smaller camp], line: @@small Roman camp@@, text: "The smaller Roman camp, on the right bank east of the ford, with a third of the army.", source: "Polybius 3.110.10; Kromayer 1912, Karte 8 (on the low rise of Madonna del Petto)", estimate: true, why: "No trace of the camps has been found" }
+    - { kind: earthwork, name: Hannibal's camp, aliases: [his camp], line: @@Hannibal's camp@@, text: "Hannibal's camp, on the same bank as the larger Roman camp: the left bank, at L'Oliva, as Kromayer places it.", source: "Polybius 3.111.11; Kromayer 1912, Karte 8", estimate: true, why: "No trace of the camp has been found; a solar plant covers the place today" }
+    - { kind: track, name: Road from Cannae towards the sea, line: @@road to Barletta@@, source: "Kromayer 1912, Karte 8 (the road to Barletta past Cas' Vecchie); OpenStreetMap way 48168309 (Via Vecchia per Canosa)", estimate: true, why: "An old route; nothing attests it in 216 BCE" }
+
+people:
+  - id: hannibal
+    name: Hannibal
+    role: "Commander of the Carthaginian army. He fought in the centre with his brother Mago, among the Spaniards and Gauls (Polybius 3.114.7, 3.116.4)."
+    side: carthaginians
+    commander: hannibal
+    track:
+      - { t: "-216-08-02T04:15", at: [16.1302, 41.3140] }
+      - { t: "-216-08-02T05:40", at: [16.1640, 41.3010] }
+      - { t: "-216-08-02T06:30", with: gauls-spaniards-centre-right }
+      - { t: "-216-08-02T16:50", with: gauls-spaniards-centre-right }
+      - { t: "-216-08-02T17:50", at: [16.1360, 41.3190] }
+      - { t: "-216-08-02T19:30", at: [16.1360, 41.3190] }
+    events:
+      - { t: "-216-08-02T05:40", kind: action, text: "With a few companions he rides to a gently sloping ridge to watch the Romans form. Gisco remarks on their numbers; Hannibal: 'in all this multitude there is no one who is called Gisco' (Plutarch, Fabius 15.2-3). Where the ridge was is a guess." }
+      - { t: "-216-08-02T17:50", kind: action, at: [16.1360, 41.3190], text: "Victorious everywhere, he comes to the aid of the guard on his camp and shuts the Romans up in theirs (Polybius 3.117.11)." }
+  - id: mago
+    name: Mago
+    role: "Hannibal's brother; with him in the centre (Polybius 3.114.7). Appian gives him the right wing (Hannibalic War 20)."
+    side: carthaginians
+    track:
+      - { t: "-216-08-02T04:15", with: gauls-spaniards-centre-left }
+  - id: hasdrubal
+    name: Hasdrubal
+    role: "Commander of the Spanish and Celtic horse on the left, by the river (Polybius 3.114.7)."
+    side: carthaginians
+    track:
+      - { t: "-216-08-02T04:15", with: spanish-celtic-horse }
+    events:
+      - { t: "-216-08-02T11:20", kind: action, text: "Having cut up nearly all the Roman horse by the river, he rides behind the Roman army to help the Numidians (Polybius 3.116.6)." }
+      - { t: "-216-08-02T12:15", kind: action, text: "He leaves the Numidians to chase the allied horse and charges the legions in the rear, again and again (Polybius 3.116.7-8)." }
+  - id: hanno
+    name: Hanno
+    role: "Commander of the Numidian horse on the right in Polybius (3.114.7). That he was the son of Bomilcar is a modern identification."
+    side: carthaginians
+    track:
+      - { t: "-216-08-02T04:15", with: numidians }
+    events:
+      - { t: "-216-08-02T12:40", kind: leaves, text: "Off the field after the fleeing allied horse (Polybius 3.116.7)." }
+  - id: maharbal
+    name: Maharbal
+    role: "Commander of the horse. Livy has him lead the right wing (22.46.7), where Polybius has Hanno; drawn there with him, and after the Numidians ride off in pursuit, with the horse behind the Roman army (a guess)."
+    side: carthaginians
+    track:
+      - { t: "-216-08-02T04:15", with: numidians }
+      - { t: "-216-08-02T12:30", with: numidians }
+      - { t: "-216-08-02T13:00", with: spanish-celtic-horse }
+      - { t: "-216-08-02T16:50", with: spanish-celtic-horse }
+      - { t: "-216-08-02T18:30", at: [16.1400, 41.3150] }
+    events:
+      - { t: "-216-08-02T18:30", kind: action, at: [16.1400, 41.3150], text: "'In five days you will be feasting as victor in the Capitol. Follow me; I will go in advance with the cavalry.' When Hannibal wants time to think: 'You know how to win victory, Hannibal, you do not know how to use it' (Livy 22.51.2-4). Where they were is not told." }
+  - id: varro
+    name: Gaius Terentius Varro
+    role: "Consul. The consuls commanded on alternate days, and the day was his; he led the allied horse on the left (Polybius 3.113.1, 3.114.6)."
+    side: romans
+    track:
+      - { t: "-216-08-02T04:15", with: allied-horse }
+      - { t: "-216-08-02T12:30", with: allied-horse }
+    events:
+      - { t: "-216-08-02T04:15", kind: command, text: "At break of day he puts out the signal for battle, a scarlet tunic above his tent (Plutarch, Fabius 15.1), without consulting his colleague (Livy 22.45.5)." }
+      - { t: "-216-08-02T12:30", kind: leaves, text: "Escapes with seventy horse to Venusia (Polybius 3.117.2); about fifty in Livy (22.49.14)." }
+  - id: paullus
+    name: Lucius Aemilius Paullus
+    role: "Consul. He commanded the Roman horse on the right by the river, then rode to the centre (Polybius 3.114.5-6, 3.116.1-3)."
+    side: romans
+    track:
+      - { t: "-216-08-02T04:15", with: roman-horse }
+      - { t: "-216-08-02T08:15", with: roman-horse }
+      - { t: "-216-08-02T08:40", with: legions-centre }
+    events:
+      - { t: "-216-08-02T07:15", kind: wounded, text: "Badly hurt by a sling stone at the very start (Livy 22.49.1); Polybius has him still unhurt after the fight of the horse (3.116.1)." }
+      - { t: "-216-08-02T08:40", kind: action, text: "He rides to the centre, throws himself into the fight and cheers his men on; Hannibal does the same there (Polybius 3.116.2-4)." }
+      - { t: "-216-08-02T12:45", kind: killed, text: "He falls in the thick of the fight after many dreadful wounds, while Hasdrubal's horse is charging the rear (Polybius 3.116.9). Livy has him sitting on a stone covered in blood, refusing the tribune Lentulus' horse and sending word to the Senate and to Fabius, then overwhelmed (22.49.6-12). The hour is a guess." }
+  - id: servilius
+    name: Gnaeus Servilius Geminus
+    role: "Consul of the year before; he commanded the centre (Livy 22.45.8), with Marcus Atilius in Polybius (3.114.6)."
+    side: romans
+    track:
+      - { t: "-216-08-02T04:15", with: legions-centre }
+    events:
+      - { t: "-216-08-02T13:30", kind: killed, text: "Killed (Polybius 3.116.11; Livy 22.49.16). The hour is a guess." }
+  - id: minucius
+    name: Marcus Minucius Rufus
+    role: "Master of the Horse the year before. Livy names him among the dead (22.49.16); where he stood is not known: drawn with the allies of the centre."
+    side: romans
+    track:
+      - { t: "-216-08-02T04:15", with: allies-centre }
+    events:
+      - { t: "-216-08-02T13:30", kind: killed, text: "Among the dead (Livy 22.49.16); Polybius does not name him. The hour is a guess." }
+  - id: scipio
+    name: Publius Cornelius Scipio
+    role: "Military tribune, the later Africanus. Where he fought is not known: drawn with the legions of the right. He survived (Livy 22.53.1-2)."
+    side: romans
+    track:
+      - { t: "-216-08-02T04:15", with: legions-right-centre }
+      - { t: "-216-08-02T16:20", with: legions-right-centre }
+      - { t: "-216-08-02T17:00", at: [16.1920, 41.3177] }
+    events:
+      - { t: "-216-08-02T17:00", kind: leaves, at: [16.1920, 41.3177], text: "Escaped, how is not told; drawn to the smaller camp. At Canusium he and Appius Claudius are given the command of the survivors, and he makes the young nobles who meant to leave Italy swear not to abandon the Republic (Livy 22.53)." }
+
+moments:
+  - t: "-216-08-02T04:15"
+    title: Before first light
+    body:
+      - "The year after the disaster at Lake Trasimene, Rome has put eight legions and as many allies into the field, about 80,000 foot and 6,000 horse, under the consuls Lucius Aemilius Paullus and Gaius Terentius Varro (Polybius 3.107.9, 3.113.5). Hannibal, with about 40,000 foot and 10,000 horse (Polybius 3.114.5), has taken the citadel of Cannae, the Romans' store of grain."
+      - "The consuls command on alternate days, and today is Varro's. At break of day he puts out the signal for battle, a scarlet tunic over his tent (Plutarch, Fabius 15.1). Two thirds of the army are in the larger camp by the Aufidus, a third in the smaller camp across the river; Hannibal's camp is on the same bank as the larger (Polybius 3.110.8-10, 3.111.11), the left bank as Kromayer places them."
+      - "Which bank the battle was fought on, and where along the river, has been argued for a century and a half. This map follows Kromayer and Daly: on the right bank, on the open plain east of the hill of Cannae, the Roman right on the river below the scarp. The notes give the other views."
+    view: { center: [16.165, 41.315], size_km: [9, 6.5] }
+  - t: "-216-08-02T04:50"
+    title: The Romans cross the river
+    body:
+      - "Just after sunrise Varro leads the army out of both camps. Those from the larger camp cross the river and form up, and those from the smaller camp take their places beside them in the same line, the whole army facing south (Polybius 3.113.1-2; Livy 22.45.6). Ten thousand foot stay in the larger camp, to attack Hannibal's camp during the battle (Polybius 3.117.8)."
+  - t: "-216-08-02T05:15"
+    title: Hannibal crosses in two places
+    body:
+      - "Hannibal sends his slingers and spearmen over the river first to stand in front, then leads the rest out of his camp and crosses in two places (Polybius 3.113.6); as each division comes over he gives it its place in the line (Livy 22.46.1). The fords drawn are guesses."
+      - "Plutarch has Hannibal ride with a few companions to a gently sloping ridge to watch the Romans form. Gisco, beside him, says their numbers are astonishing; Hannibal answers that something more astonishing has escaped him: 'in all this multitude there is no one who is called Gisco' (Fabius 15.2-3)."
+  - t: "-216-08-02T07:00"
+    title: The two lines
+    body:
+      - "The Romans: their cavalry on the right by the river under Paullus, the allied horse on the left under Varro, the foot between them with its maniples closer together than usual, each 'many times deeper than broad'. The centre is under Servilius, with Marcus Atilius in Polybius' account. The light troops stand in front (Polybius 3.113.3-4, 3.114.6; Livy 22.45.6-8)."
+      - "Hannibal puts his Spanish and Celtic horse on his left by the river, under Hasdrubal, and the Numidians on his right, under Hanno in Polybius, Maharbal in Livy. Half of the African foot stands next to each wing of horse. Between them the Spaniards and Gauls, in alternate companies, are pushed forward in the middle into a crescent, its companies thinner towards the ends (Polybius 3.113.7-9, 3.114.1-7)."
+      - "As the Romans face south and the Carthaginians north, the rising sun troubles neither (Polybius 3.114.8; Livy 22.46.8). How long the lines were is argued: this map draws about two kilometres a side, as Goldsworthy reckons; Kromayer drew nearly five."
+    view: { center: [16.188, 41.306], size_km: [5, 3.6] }
+  - t: "-216-08-02T07:12"
+    title: The light troops
+    body:
+      - "The battle opens between the light troops in front of the lines, and for a time neither side has the advantage (Polybius 3.115.1; Livy 22.47.1). Appian puts the start after the second hour of the day (Hannibalic War 25). Livy has Paullus badly hurt by a sling stone at the very start (22.49.1)."
+  - t: "-216-08-02T07:40"
+    title: The horse by the river
+    body:
+      - "The Spanish and Celtic horse meet the Roman horse between the river and the Roman foot. With no room to wheel, they dismount and fight man to man (Polybius 3.115.2-3); Livy calls the fight fierce but short (22.47.3). Most of the Romans are killed, and the rest are driven along the river and cut down (Polybius 3.115.4)."
+      - "On the other wing the Numidians neither gain nor lose much against the allied horse, but keep it out of the fight (Polybius 3.116.5)."
+    view: { center: [16.176, 41.309], size_km: [3, 2.2] }
+  - t: "-216-08-02T08:30"
+    title: The legions advance
+    body:
+      - "As the fight of the horse ends, the heavy foot go forward (Livy 22.47.4). The Roman centre meets the bulge of the crescent first; the Spaniards and Gauls keep their ranks for a time and fight bravely (Polybius 3.115.4-7)."
+  - t: "-216-08-02T10:15"
+    title: The crescent gives way
+    body:
+      - "Borne down by the weight of the legions, the Spaniards and Gauls give ground (Polybius 3.115.5), after long and repeated efforts, Livy says (22.47.5). Their line becomes level, then, as they go on giving ground, hollow (Livy 22.47.8). The Romans crowd in from the wings on the centre and follow them into the hollow (Polybius 3.115.6-8)."
+      - "No source gives the hours of the fight. Zonaras has neither side gaining the upper hand until noon (9.1); the times here are a sketch fitted between that and Appian's end, two hours before nightfall."
+  - t: "-216-08-02T11:30"
+    title: The Africans turn in
+    body:
+      - "The Romans have pressed so far into the hollow that the African foot now stands on both their flanks. The Africans on the right turn to their left, those on the left to their right, and charge into the Roman flanks (Polybius 3.115.8-10). The Romans can no longer keep their ranks and turn singly or in companies to meet them (Polybius 3.115.12)."
+      - "Hasdrubal, having cut up nearly all the Roman horse by the river, rides behind the Roman army to help the Numidians; seeing him coming, the allied horse breaks and flees (Polybius 3.116.6), Varro with it."
+      - "Livy here has five hundred Numidians come over as deserters with swords hidden under their mail and fall on the Roman rear (22.48.2-4), Appian Celtiberians (Hannibalic War 22-23); Livy also has a wind, the Volturnus, blowing dust into the Romans' faces (22.46.9). Polybius has neither, and the map draws neither."
+    view: { center: [16.188, 41.306], size_km: [5, 3.6] }
+  - t: "-216-08-02T12:15"
+    title: Surrounded
+    body:
+      - "Leaving the Numidians to chase the allied horse, Hasdrubal leads his squadrons against the rear of the legions, charging again and again at many points at once (Polybius 3.116.7-8). The Roman army is surrounded: the Spaniards and Gauls in front, the Africans on both flanks, the horse behind."
+      - "Paullus, in Polybius' account unhurt after the fight of the horse, has ridden to the centre to fight and cheer his men on; Hannibal, in the centre since the start, does the same (Polybius 3.116.1-4)."
+    view: { center: [16.186, 41.304], size_km: [3, 2.2] }
+  - t: "-216-08-02T14:00"
+    title: The killing
+    body:
+      - "Hemmed in on every side, the Romans are cut down where they stand (Polybius 3.116.9-11). So many fall that Hannibal does not even try to learn the number of the common soldiers (Zonaras 9.1). Polybius gives about 70,000 Roman dead (3.117.4), Livy 48,200 (22.49.15); some modern writers think far fewer (forces.md)."
+      - "Paullus falls in the thick of the fight after many wounds (Polybius 3.116.9). Livy tells how the tribune Gnaeus Lentulus found him sitting on a stone covered in blood and offered him his horse; he refused, sent word to the Senate and to Fabius, and was overwhelmed (22.49.6-12). Servilius is killed, and Minucius, Master of the Horse the year before, with both quaestors, 29 military tribunes and 80 senators or men eligible to be (Livy 22.49.16-17)."
+  - t: "-216-08-02T16:50"
+    title: The end of the fighting
+    body:
+      - "The fighting ends two hours before nightfall (Appian, Hannibalic War 25). Of Hannibal's army about 4,000 Celts, 1,500 Spaniards and Africans and 200 horse are dead (Polybius 3.117.6); Livy gives about 8,000 (22.52.6)."
+      - "Livy has 7,000 Romans escape to the smaller camp, 10,000 to the larger and 2,000 to the village of Cannae, where Carthalo's horse surrounds them at once (22.49.13-14)."
+  - t: "-216-08-02T17:50"
+    title: The camps
+    body:
+      - "The ten thousand from the larger camp have been attacking Hannibal's camp. Its guard held at first but was hard pressed; now Hannibal, victorious everywhere, comes to its aid, routs the Romans and shuts them up in their own camp. Two thousand are killed and the rest made prisoner (Polybius 3.117.8-11): that evening in Polybius, as drawn; Livy has it the next day (22.52), which Goldsworthy thinks more likely."
+    view: { center: [16.150, 41.322], size_km: [5, 3.6] }
+  - t: "-216-08-02T18:30"
+    title: Maharbal
+    body:
+      - "Hannibal's officers urge him to rest for the remainder of the day and the night. Maharbal, commander of the horse, will not: 'in five days you will be feasting as victor in the Capitol. Follow me; I will go in advance with the cavalry.' Hannibal wants time to think it over. 'You know how to win victory, Hannibal,' says Maharbal, 'you do not know how to use it' (Livy 22.51.1-4)."
+      - "Varro reaches Venusia with seventy horse (Polybius 3.117.2). In the night men from the camps break out through Hannibal's tired guards to Canusium (Livy 22.50; Appian, Hannibalic War 26). Among the survivors are the young tribunes Publius Scipio and Appius Claudius, who days later take command of them there (Livy 22.53)."
+
+weather:
+  text: "No source describes the weather beyond the dust and the wind. Livy has a wind the people there called the Volturnus blowing clouds of dust into the Romans' faces (22.46.9); Appian and Zonaras have it rise about noon, Frontinus in the morning. Polybius has no wind, and Kromayer thought it invented. The sky is drawn clear and the map draws no dust."
+  source: "Livy 22.46.9; Appian, Hannibalic War 20; Zonaras 9.1; Frontinus 2.2.7; Kromayer 1912, 285 n. and 291 n. 2 (time-of-day.md)"
+
+notes:
+  - "The main source is Polybius (3.106-118), who wrote about seventy years later and knew Scipio Aemilianus, the grandson of Paullus. Livy (22.34-61) follows him in much but adds episodes of his own, and Appian, Plutarch and Zonaras later stories. Where they disagree, the map follows Polybius and says so."
+  - "The place. Polybius and Livy agree that the Romans faced south with their right on the river, but the river has moved and neither names the bank. Kromayer (1912) and Daly (2002) put the battle on the right bank east of the hill of Cannae; Connolly and Goldsworthy on the right bank further west; Delbrück, De Sanctis and others on the left bank. The map follows Kromayer and Daly, and draws today's river, which in the battle stretch lies within about 300 m of Kromayer's."
+  - "The date is 2 August by the Roman calendar of the day (Quadrigarius in Gellius 5.17.5; Macrobius 1.16.26). That calendar was out of step with the seasons; modern reckonings of the solar date range from about 1 July (Derow) to mid-August. The map keeps 2 August, the usual date, for the light: sunrise about 04:46, sunset about 19:19. No source gives a clock time; the times are a modern sketch round Polybius' 'just after sunrise', Appian's start after the second hour and end two hours before nightfall, and Zonaras' noon."
+  - "Numbers: 80,000 Roman foot and 6,000 horse, of whom 10,000 stayed in the larger camp; 40,000 Carthaginian foot and 10,000 horse (Polybius 3.113.5, 3.114.5, 3.117.8). Each Roman block of foot on the map stands for two or three legions or allied alae. Frontages follow Goldsworthy, about 2 km a side; Kromayer reckoned about 3 km (pp. 324-325); his map draws about 4.7 km."
+  - "Not drawn: the false deserters (Livy, Appian), Appian's ambush from the ravines, the wind and dust (Livy and later writers), and Appian's reserve of horse, none of them in Polybius. The research notes in this site's source code give what each source says, marked attested or modern."
+
+sources:
+  - { title: "Polybius, Histories 3.106-118 and 6.19-42, trans. W. R. Paton (Loeb, 1922), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3*.html" }
+  - { title: "Livy, History of Rome 22.34-61, trans. Canon Roberts (1905), on Perseus", url: "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0145" }
+  - { title: "Appian, The Hannibalic War 17-27, trans. H. White (1899), on Perseus", url: "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0230" }
+  - { title: "Plutarch, Fabius Maximus 14-16, trans. B. Perrin (1916), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Fabius_Maximus*.html" }
+  - { title: "Zonaras 9.1, in Cassius Dio, trans. E. Cary (1914), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/15*.html" }
+  - { title: "Frontinus, Stratagems book 2, trans. C. E. Bennett (1925), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/Strategemata/2*.html" }
+  - { title: "Gellius, Attic Nights 5.17, on the date", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Gellius/5*.html" }
+  - { title: "J. Kromayer and G. Veith, Antike Schlachtfelder III.1 (1912): Cannae, with Karte 8", url: "https://archive.org/details/antikeschlachtbd3abt1krom" }
+  - { title: "A. Goldsworthy, Cannae (2001)" }
+  - { title: "T. A. Dodge, Hannibal (1891)", url: "https://archive.org/details/hannibalahistor01dodggoog" }
+  - { title: "Wikipedia, Battle of Cannae", url: "https://en.wikipedia.org/wiki/Battle_of_Cannae" }
+  - { title: "Elevation: Copernicus GLO-30 (ESA); today's river, coast and modern works: OpenStreetMap contributors (ODbL)" }
