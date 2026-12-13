@@ -2,7 +2,7 @@
 // geometry.mjs (@@name@@ for one outline; @@EXCLUDES@@ and @@AREAS@@ for the
 // lists of modern works and ground areas) and the units from units.mjs, put before the people.
 // Needs downloads/ (fetch.sh) and the elevation tiles in .terrain-cache/.
-//   node research/assemble.mjs && node research/check.mjs
+//   node research/assemble.mjs && npm run tracks
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 const here = (f) => new URL(f, import.meta.url);

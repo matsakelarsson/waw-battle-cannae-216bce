@@ -98,4 +98,9 @@ OpenStreetMap ids, and proposes the view, relief and ground.
 | `kromayer.mjs` | Fits Kromayer and Veith's map of Cannae (Karte 8, page 542 of the scan) to today's map and prints their lines, camps and places in lon/lat. |
 | `geometry.mjs` | The outlines `battle.yaml` draws, traced from the above: the Aufidus (today's bed), the sea (today's coast, carried on north-west and clipped to the relief), the meadow 250 m either side of the river, the hillsides above 45 m, the marsh at the mouth, the three camps from Kromayer's corners, the road from Cannae towards Barletta and the modern works left out of the relief. `node research/geometry.mjs` prints them as YAML. |
 | `battle.in.yaml`, `units.mjs`, `assemble.mjs` | `battle.yaml` is made, not written by hand: `battle.in.yaml` holds everything but the outlines (`@@name@@`, `@@EXCLUDES@@` and `@@AREAS@@`, from `geometry.mjs`) and the units (from `units.mjs`, which works out their tracks in metres along the Roman line from its right end, and warns of a point in the river or the sea). Edit those two, then `node research/assemble.mjs` writes `battle.yaml`. |
-| `check.mjs` | What the build does not check in `battle.yaml`: opposing units close but neither engaged, legs faster than a man runs, and events far from their person. |
+
+`npm run tracks` checks what the build does not in `battle.yaml`: opposing
+units close but neither engaged, friendly blocks over each other, legs faster
+than a man runs, events far from their person, and units formed at a point yet
+far off at the next. Findings the battle means go in `check-allow.txt`, each
+with a reason.

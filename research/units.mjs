@@ -81,15 +81,22 @@ const romans = [
   ['allies-left', 'Allied alae of the left (two)', 'Allies', 'infantry', 7000, 1335, 150, 140, 'small', null],
   ['allied-horse', 'Allied cavalry', 'Allied horse', 'cavalry', 3600, 1680, 540, 40, 'small', 'varro'],
 ];
-// Where each body of foot is as the crescent gives (09:00 contact, 10:15 level, 11:30 hollow), then hemmed in.
+// Where each body of foot is as the crescent gives (09:00 contact, 10:15 level, 11:30 hollow), then hemmed in:
+// `c` forward, and side by side, crowding in on the centre, narrower and deeper as they are pressed together
+// (`k`, the share of the frontage they keep, packed about `mid`), never one body over another.
 const press = {
-  'legions-right': { c: [995, 1020, 1080], s: [435, 450, 470], h: 560 },
-  'legions-right-centre': { c: [995, 1020, 1100], s: [585, 590, 600], h: 650 },
-  'legions-centre': { c: [920, 1020, 1170], s: [772, 772, 772], h: 790 },
-  'allies-centre': { c: [920, 1020, 1170], s: [997, 980, 960], h: 930 },
-  'allies-left-centre': { c: [995, 1020, 1100], s: [1185, 1150, 1110], h: 1050 },
-  'allies-left': { c: [995, 1020, 1080], s: [1335, 1290, 1240], h: 1140 },
+  'legions-right': { c: [995, 1020, 1080] },
+  'legions-right-centre': { c: [995, 1020, 1100] },
+  'legions-centre': { c: [920, 1020, 1170] },
+  'allies-centre': { c: [920, 1020, 1170] },
+  'allies-left-centre': { c: [995, 1020, 1100] },
+  'allies-left': { c: [995, 1020, 1080] },
 };
+const FOOT = romans.filter(([id]) => press[id]);
+/** The centres of the bodies of foot side by side, each `k` of its frontage, about `mid`. */
+const pack = (k, mid) => { const w = FOOT.map((r) => r[6] * k), tot = w.reduce((a, b) => a + b, 0); let x = mid - tot / 2; return FOOT.map((r, i) => { const c = x + w[i] / 2; x += w[i]; return [r[0], Math.round(c)]; }); };
+const PHASE = { contact: [1, 885], level: [0.94, 870], hollow: [0.87, 855], hemmed: [0.65, 852], end: [0.6, 852] };
+for (const [ph, [k, mid]] of Object.entries(PHASE)) for (const [id, c] of pack(k, mid)) (press[id].s ??= {})[ph] = c;
 romans.forEach(([id, name, short, type, strength, s, fr, d, camp, commander], k) => {
   const big = camp === 'large', home = big ? near(LARGE, (k - 2) * 90, (k % 2) * 120 - 60) : near(SMALL, (k - 6) * 120, 0);
   const leave = big ? 290 + k * 9 : 330 + (k - 5) * 10;  // minutes after midnight: 04:50 on, the larger camp first
@@ -120,12 +127,12 @@ romans.forEach(([id, name, short, type, strength, s, fr, d, camp, commander], k)
     const p = press[id];
     pts.push(
       { t: '08:30', s, f: 0, fr, d, state: 'moving', note: 'The foot goes forward as the fight of the horse by the river ends (Livy 22.47.4).' },
-      { t: '09:00', s: p.s[0], f: p.c[0], fr, d, state: 'engaged', note: k >= 3 && k <= 4 ? 'The centre meets the bulge of the crescent first (Polybius 3.115.7).' : 'Pressing on the Spaniards and Gauls.' },
-      { t: '10:15', s: p.s[1], f: p.c[1], fr, d, state: 'engaged', note: "The Spaniards and Gauls give way under the weight of the legions; the line becomes level (Polybius 3.115.5; Livy 22.47.5-8)." },
-      { t: '11:30', s: p.s[2], f: p.c[2], fr: Math.round(fr * 0.87), d: d + 10, state: 'engaged', note: "Crowding in from the wings on the centre, the Romans follow the Gauls into the hollow of the crescent, the Africans now on both flanks (Polybius 3.115.6-8)." },
-      { t: '12:15', s: p.s[2], f: p.c[2], fr: Math.round(fr * 0.87), d: d + 10, state: 'engaged', note: "Attacked in front, on both flanks, and now in the rear by Hasdrubal's horse (Polybius 3.116.8)." },
-      { t: '14:00', s: p.h, f: 1120, fr: Math.round(fr * 0.7), d: d + 20, state: 'engaged', note: 'Surrounded and pressed together; no longer in their ranks, they turn singly or in companies to face the enemy on every side (Polybius 3.115.12).' },
-      { t: '16:50', s: p.h, f: 1120, fr: Math.round(fr * 0.6), d: d + 20, state: 'destroyed', note: "Cut down where they stood (Polybius 3.116.9-11). Of the Romans, Livy has 7,000 escape to the smaller camp, 10,000 to the larger and 2,000 to Cannae (22.49.13); the dead 48,200 (Livy 22.49.15) or about 70,000 (Polybius 3.117.4)." },
+      { t: '09:00', s: p.s.contact, f: p.c[0], fr, d, state: 'engaged', note: k >= 3 && k <= 4 ? 'The centre meets the bulge of the crescent first (Polybius 3.115.7).' : 'Pressing on the Spaniards and Gauls.' },
+      { t: '10:15', s: p.s.level, f: p.c[1], fr: Math.round(fr * PHASE.level[0]), d, state: 'engaged', note: "The Spaniards and Gauls give way under the weight of the legions; the line becomes level (Polybius 3.115.5; Livy 22.47.5-8)." },
+      { t: '11:30', s: p.s.hollow, f: p.c[2], fr: Math.round(fr * PHASE.hollow[0]), d: d + 10, state: 'engaged', note: "Crowding in from the wings on the centre, the Romans follow the Gauls into the hollow of the crescent, the Africans now on both flanks (Polybius 3.115.6-8)." },
+      { t: '12:15', s: p.s.hollow, f: p.c[2], fr: Math.round(fr * PHASE.hollow[0]), d: d + 10, state: 'engaged', note: "Attacked in front, on both flanks, and now in the rear by Hasdrubal's horse (Polybius 3.116.8)." },
+      { t: '14:00', s: p.s.hemmed, f: 1120, fr: Math.round(fr * PHASE.hemmed[0]), d: d + 20, state: 'engaged', note: 'Surrounded and pressed together; no longer in their ranks, they turn singly or in companies to face the enemy on every side (Polybius 3.115.12).' },
+      { t: '16:50', s: p.s.end, f: 1120, fr: Math.round(fr * PHASE.end[0]), d: d + 20, state: 'destroyed', note: "Cut down where they stood (Polybius 3.116.9-11). Of the Romans, Livy has 7,000 escape to the smaller camp, 10,000 to the larger and 2,000 to Cannae (22.49.13); the dead 48,200 (Livy 22.49.15) or about 70,000 (Polybius 3.117.4)." },
     );
   }
   unit({ id, side: 'romans', name, short, type, echelon: type === 'cavalry' ? 'brigade' : 'division', strength, commander }, pts);
@@ -136,18 +143,21 @@ for (const [id, name, s, fr] of [['velites-right', 'Velites (right)', 622, 525],
   const home = id.endsWith('right') ? near(LARGE, 150, 260) : near(SMALL, 0, -160);
   unit({ id, side: 'romans', name, short: 'Light foot', type: 'infantry', echelon: 'brigade', strength: 8000 }, [
     { t: '04:15', at: home, facing: 140, fr: 80, d: 40, state: 'formed', note: id.endsWith('right') ? 'In the larger camp.' : 'In the smaller camp.' },
-    { t: '05:00', at: home, facing: 140, fr: 80, d: 40, state: 'moving' },
-    ...(id.endsWith('right') ? [{ t: '05:20', at: FORD_R, facing: 140, fr: 40, d: 80, state: 'moving' }, { t: '05:35', at: BEND, facing: 170, fr: 40, d: 80, state: 'moving' }] : []),
-    { t: '06:00', s, f: 250, fr, d: 20, state: 'formed', note: "The light-armed in front of the whole army 'at some distance' (Polybius 3.113.4)." },
+    // The right's light foot crosses the ford between the horse and the first pair of legions, not alongside them.
+    ...(id.endsWith('right')
+      ? [{ t: '04:55', at: home, facing: 140, fr: 80, d: 40, state: 'moving' }, { t: '05:15', at: FORD_R, facing: 140, fr: 40, d: 80, state: 'moving' }, { t: '05:30', at: BEND, facing: 170, fr: 40, d: 80, state: 'moving' }]
+      : [{ t: '05:00', at: home, facing: 140, fr: 80, d: 40, state: 'moving' }]),
+    { t: id.endsWith('right') ? '05:55' : '06:00', s, f: 250, fr, d: 20, state: 'formed', note: "The light-armed in front of the whole army 'at some distance' (Polybius 3.113.4)." },
     { t: '07:00', s, f: 250, fr, d: 20, state: 'moving' },
     { t: '07:12', s, f: 470, fr, d: 20, state: 'engaged', note: "The battle opens with the light troops, 'neither side had the advantage' (Polybius 3.115.1; Livy 22.47.1); after the second hour (Appian 25). Paullus is hit by a sling stone (Livy 22.49.1)." },
     { t: '07:40', s, f: 470, fr, d: 20, state: 'moving', note: 'Back through the intervals of the maniples as the heavy foot comes up (Polybius 3.115.4).' },
     { t: '08:00', s, f: -150, fr, d: 20, state: 'formed' },
     { t: '08:30', s, f: -150, fr, d: 20, state: 'moving' },
     { t: '09:00', s, f: 760, fr, d: 20, state: 'formed', note: 'Behind the heavy foot (a guess: the sources do not follow them after the opening).' },
+    { t: '10:15', s: s - 15 * Math.sign(s - 885), f: 860, fr: 490, d: 20, state: 'formed' },
     { t: '11:30', s: s - 30 * Math.sign(s - 885), f: 960, fr: 450, d: 20, state: 'formed' },
     { t: '12:15', s: s - 30 * Math.sign(s - 885), f: 960, fr: 450, d: 20, state: 'engaged', note: "Caught by Hasdrubal's horse coming on the rear (Polybius 3.116.8)." },
-    { t: '14:00', s: 885 + (s - 885) * 0.5, f: 1000, fr: 300, d: 30, state: 'destroyed' },
+    { t: '14:00', s: 885 + (s - 885) * 0.5, f: 1000, fr: 200, d: 30, state: 'destroyed' },
   ]);
 }
 
@@ -220,25 +230,28 @@ carth.forEach(([id, name, short, type, strength, s, f, fr, d, commander, ford], 
       { t: '16:50', s: left ? 490 : 1215, f: 1120, fr, d: 30, facing: left ? 107 : 287, state: 'formed' },
     );
   } else {
-    const back = { 'gauls-spaniards-left': [1100, 1180, 640], 'gauls-spaniards-centre-left': [1100, 1250, 800], 'gauls-spaniards-centre-right': [1100, 1250, 950], 'gauls-spaniards-right': [1100, 1180, 1100] }[id];
+    // [f at 10:15, f at 11:30, s at 14:00; s and frontage at 11:30]: the wings of the hollow line draw in to leave room for the Libyans.
+    const back = { 'gauls-spaniards-left': [1100, 1180, 590, 520, 240], 'gauls-spaniards-centre-left': [1100, 1250, 760, s, fr], 'gauls-spaniards-centre-right': [1100, 1250, 930, s, fr], 'gauls-spaniards-right': [1100, 1180, 1110, 1205, 240] }[id];
     pts.push(
       { t: '08:45', s, f, fr, d, state: 'formed' },
       { t: '08:55', s, f, fr, d, state: 'engaged', note: id.includes('centre') ? 'The bulge of the crescent meets the Roman centre first (Polybius 3.115.7).' : 'In the fight with the Roman foot.' },
       { t: '10:15', s, f: back[0], fr, d: 20, state: 'engaged', note: "Borne down by the weight of the legions, they give way, step by step: the crescent is level (Polybius 3.115.5; Livy 22.47.8)." },
-      { t: '11:30', s, f: back[1], fr, d: 20, state: 'engaged', note: 'Still giving ground, the line is now hollow, the Africans its horns (Livy 22.47.8).' },
-      { t: '14:00', s: back[2], f: 1240, fr: 200, d: 24, state: 'engaged', note: 'Turning to face the Romans again as the ring closes.' },
-      { t: '16:50', s: back[2], f: 1240, fr: 200, d: 24, state: 'formed', note: "Of Hannibal's men about 4,000 Celts, 1,500 Spaniards and Africans and 200 horse fell (Polybius 3.117.6); Livy has about 8,000 (22.52.6)." },
+      ...(back[3] !== s ? [{ t: '10:45', s, f: Math.round(back[0] + (back[1] - back[0]) * 0.4), fr, d: 20, state: 'engaged' }] : []),
+      { t: '11:30', s: back[3], f: back[1], fr: back[4], d: 20, state: 'engaged', note: 'Still giving ground, the line is now hollow, the Africans its horns (Livy 22.47.8).' },
+      { t: '14:00', s: back[2], f: 1240, fr: 165, d: 24, state: 'engaged', note: 'Turning to face the Romans again as the ring closes.' },
+      { t: '16:50', s: back[2], f: 1240, fr: 165, d: 24, state: 'formed', note: "Of Hannibal's men about 4,000 Celts, 1,500 Spaniards and Africans and 200 horse fell (Polybius 3.117.6); Livy has about 8,000 (22.52.6)." },
     );
   }
   unit({ id, side: 'carthaginians', name, short, type, echelon: type === 'cavalry' ? 'brigade' : 'division', strength, commander }, pts);
 });
 
 // Light troops in front of Hannibal's line.
-for (const [id, name, s, fr, strength] of [['balearic-slingers', 'Balearic slingers', 510, 500, 2000], ['spearmen', 'Spearmen (lonchophoroi)', 1260, 1000, 6000]]) {
+// Each has its own place in the camp; the slingers go over ten minutes ahead of the spearmen.
+for (const [id, name, s, fr, strength, de, out] of [['balearic-slingers', 'Balearic slingers', 510, 500, 2000, -60, 290], ['spearmen', 'Spearmen (lonchophoroi)', 1260, 1000, 6000, 60, 300]]) {
   unit({ id, side: 'carthaginians', name, short: id === 'spearmen' ? 'Spearmen' : 'Slingers', type: 'infantry', echelon: 'brigade', strength }, [
-    { t: '04:15', at: near(HANNIBAL, 0, -320), facing: 120, fr: 80, d: 40, state: 'formed' },
-    { t: '05:00', at: near(HANNIBAL, 0, -320), facing: 120, fr: 80, d: 40, state: 'moving', note: 'Sent over the river first, to stand in front of the army (Polybius 3.113.6); at first light (Livy 22.46.1).' },
-    { t: '05:15', at: FORD_1, facing: 130, fr: 40, d: 120, state: 'moving' },
+    { t: '04:15', at: near(HANNIBAL, de, -320), facing: 120, fr: 80, d: 40, state: 'formed' },
+    { t: hm(out), at: near(HANNIBAL, de, -320), facing: 120, fr: 80, d: 40, state: 'moving', note: 'Sent over the river first, to stand in front of the army (Polybius 3.113.6); at first light (Livy 22.46.1).' },
+    { t: hm(out + 15), at: FORD_1, facing: 130, fr: 40, d: 120, state: 'moving' },
     { t: '06:00', s, f: 800, fr, d: 20, state: 'formed' },
     { t: '07:00', s, f: 800, fr, d: 20, state: 'moving' },
     { t: '07:12', s, f: 560, fr, d: 20, state: 'engaged', note: id === 'balearic-slingers' ? 'Slingers from the Balearic islands; one of their stones wounds Paullus at the start (Livy 22.49.1).' : 'Light foot with spears.' },

@@ -1,0 +1,1 @@
+# Track-check findings this battle means (npm run tracks): one key per line, as printed after "allow:", each with a # comment saying why. None at present.

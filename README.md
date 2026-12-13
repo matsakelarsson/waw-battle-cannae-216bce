@@ -67,5 +67,7 @@ its README tells the `battle.yaml` format and BATTLES.md how battle sites
 work. `npm install`, `npm test`, `npm run build`, `node tools/serve.mjs`.
 `battle.yaml` is made from `research/battle.in.yaml` and `research/units.mjs`
 by `node research/assemble.mjs` (research/README.md): edit those, not it.
+`npm run tracks` checks the tracks; findings the battle means are in
+`research/check-allow.txt`.
 
 GPL-3.0 (LICENSE).
