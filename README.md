@@ -70,4 +70,4 @@ by `node research/assemble.mjs` (research/README.md): edit those, not it.
 `npm run tracks` checks the tracks; findings the battle means are in
 `research/check-allow.txt`.
 
-GPL-3.0 (LICENSE).
+GPL-3.0 (LICENSE), with the attribution terms in NOTICE.md.
